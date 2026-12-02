@@ -2,11 +2,13 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vi Treats</title>
+  <title>Vitreats</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
       background-color: #f1e8fb;
-      font-family: "Comic Sans MS", "Comic Neue", cursive;
+      font-family: "Comic Neue", "Comic Sans MS", Arial, sans-serif;
+      font-style: normal;
       text-align: center;
       padding: 30px;
       margin: 0;
@@ -14,7 +16,11 @@
 
     h1 {
       color: #5b2a86;
-      font-size: 36px;
+      font-size: 34px;
+    }
+
+    h2, h3 {
+      color: #5b2a86;
     }
 
     .tagline {
@@ -27,7 +33,8 @@
       color: #5b2a86;
       font-size: 20px;
     }
-      .card {
+
+    .card {
       background-color: white;
       border: 3px solid #9b6fd1;
       border-radius: 20px;
@@ -43,23 +50,36 @@
 
     .price {
       color: #9b6fd1;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: bold;
+    }
+
+    .order-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: #5b2a86;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 30px;
     }
   </style>
 </head>
 <body>
-    <img src="https://res.cloudinary.com/yhjmtsmc/image/upload/f_auto,q_auto/9A943A22-DCD3-4B7D-AB9E-A65B5ECCD95A" alt="Vi Treats logo" style="max-width:200px; width:100%;">
-  <h1>Welcome to Vi Treats 🧁</h1>
+  <img src="https://res.cloudinary.com/yhjmtsmc/image/upload/f_auto,q_auto/9A943A22-DCD3-4B7D-AB9E-A65B5ECCD95A" alt="Vitreats logo" style="max-width:200px; width:100%;">
+  <h1>Welcome to Vitreats 🧁</h1>
   <p class="tagline">Eat healthy… Stay healthy…</p>
   <p>Cakes, pastries and sweet treats, baked with love.</p>
-    <h2>Our Cakes 🎂</h2>
+
+  <h2>Our Cakes 🎂</h2>
 
   <div class="card">
     <img src="https://res.cloudinary.com/yhjmtsmc/image/upload/f_auto,q_auto/9EFD6EB5-31A3-4FFA-A43C-8BA18959E969" alt="Cartoon character cake">
     <h3>Cartoon Character Cake</h3>
     <p>Butter cream</p>
     <p class="price">₦30,000</p>
+    <a class="order-btn" href="https://wa.me/234XXXXXXXXXX?text=Hi%20Vitreats%2C%20I%20would%20like%20to%20order%20the%20Cartoon%20Character%20Cake">Order Now</a>
   </div>
 </body>
 </html>
