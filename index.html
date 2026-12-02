@@ -306,7 +306,85 @@
     <a class="hero-btn" href="#cakes">See our cakes 🎂</a>
   </div>
 
-  <h2 id="cakes">Our Cakes</h2>
+ 
+    <div class="showcase">
+    <h2>Baked with Love, Made to Wow ✨</h2>
+    <p class="showcase-sub">Peek inside our kitchen and see the magic.</p>
+
+    <div class="slider" id="slider">
+
+      <div class="slide active">
+        <img src="https://res.cloudinary.com/yhjmtsmc/image/upload/f_auto,q_auto/9EFD6EB5-31A3-4FFA-A43C-8BA18959E969" alt="Cartoon character cake">
+        <div class="caption">Cakes that steal the show</div>
+      </div>
+
+      <div class="slide">
+        <img src="https://res.cloudinary.com/yhjmtsmc/image/upload/f_auto,q_auto/3F0D79FF-8A4D-4E1E-8808-1D38F6D0FF66" alt="Vintage cake">
+        <div class="caption">Vintage beauties, red velvet and chocolate</div>
+      </div>
+
+      <div class="slide">
+        <img src="https://res.cloudinary.com/yhjmtsmc/image/upload/f_auto,q_auto/495E1F18-C61E-49D7-9228-4D8C9345F8D1" alt="Cake parfait">
+        <div class="caption">Creamy cake parfaits</div>
+      </div>
+
+      <div class="slide">
+        <img src="https://res.cloudinary.com/yhjmtsmc/image/upload/f_auto,q_auto/0DECEA87-8899-4139-86DB-9A4C03DE683B" alt="Pancakes">
+        <div class="caption">Fluffy chocolate-glazed pancakes</div>
+      </div>
+
+      <div class="slide">
+        <img src="https://res.cloudinary.com/yhjmtsmc/image/upload/f_auto,q_auto/B019B3AC-AA8E-4FDF-B0DB-CD079516ECEA" alt="Cartoon cake for kids">
+        <div class="caption">Birthday cakes kids love</div>
+      </div>
+
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var slides = document.querySelectorAll('#slider .slide');
+      var dotsBox = document.getElementById('dots');
+      var current = 0;
+      var timer;
+      if (!slides.length) return;
+
+      slides.forEach(function (s, i) {
+        var d = document.createElement('button');
+        d.className = 'dot';
+        d.setAttribute('aria-label', 'Slide ' + (i + 1));
+        d.onclick = function () { show(i); };
+        dotsBox.appendChild(d);
+      });
+      var dots = dotsBox.querySelectorAll('.dot');
+
+      function show(n) {
+        clearTimeout(timer);
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        var old = slides[current].querySelector('video');
+        if (old) old.pause();
+
+        current = n % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+
+        var v = slides[current].querySelector('video');
+        if (v) {
+          v.currentTime = 0;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+          v.onended = function () { show(current + 1); };
+          timer = setTimeout(function () { show(current + 1); }, 12000);
+        } else {
+          timer = setTimeout(function () { show(current + 1); }, 4000);
+        }
+      }
+
+      show(0);
+    })();
+  </script><h2 id="cakes">Our Cakes</h2>
 
   <div class="grid">
         <div class="card">
