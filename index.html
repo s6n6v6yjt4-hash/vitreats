@@ -212,84 +212,7 @@
       margin: 0 0 15px;
     }
 
-    .slider {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
-      aspect-ratio: 4 / 5;
-      border-radius: 28px;
-      overflow: hidden;
-      background: linear-gradient(160deg, #5b2a86, #9b6fd1);
-      border: 4px solid #9b6fd1;
-      box-shadow: 0 8px 0 #d9c2f2;
-    }
-
-    .slide {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      opacity: 0;
-      transform: scale(1.08);
-      transition: opacity 1s ease, transform 5s ease;
-    }
-
-    .slide.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .slide img,
-    .slide video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 40px 16px 44px;
-      background: linear-gradient(transparent, rgba(60, 20, 90, 0.85));
-      color: white;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .dots {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 14px;
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      padding: 0;
-      border: 0;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.5);
-      transition: all 0.3s;
-    }
-
-    .dot.active {
-      width: 26px;
-      background: white;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .slide { transition: opacity 0.5s; transform: none; }
-    }
-     .vband {
+    .vband {
       position: relative;
       height: 300px;
       margin: 0 -14px 24px;
@@ -336,7 +259,93 @@
       animation: floatup 6s ease-in infinite;
       pointer-events: none;
     }
-    .spark:nth-of-type(1) { left: 15%; animation
+    .spark:nth-of-type(1) { left: 15%; animation-delay: 0s; }
+    .spark:nth-of-type(2) { left: 50%; animation-delay: 2s; }
+    .spark:nth-of-type(3) { left: 82%; animation-delay: 4s; }
+
+    @keyframes floatup {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #5b2a86, #9b6fd1);
+      border: 4px solid #9b6fd1;
+      box-shadow: 0 8px 0 #d9c2f2;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      opacity: 0;
+      transform: scale(1.08);
+      transition: opacity 1s ease, transform 5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 40px 16px 44px;
+      background: linear-gradient(transparent, rgba(60, 20, 90, 0.85));
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.5);
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      width: 26px;
+      background: white;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: opacity 0.5s; transform: none; }
+      .spark { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -355,37 +364,18 @@
     <div class="showcase">
     <h2>Baked with Love, Made to Wow ✨</h2>
     <p class="showcase-sub">Peek inside our kitchen and see the magic.</p>
-          <div class="vband">
+
+    <div class="vband">
       <video muted playsinline preload="auto" src="v09044g40000d0no9ovog65obahhjhag.mov#t=0.1"></video>
+      <video muted playsinline preload="metadata" src="v09044g40000d0o5u6fog65mm1d6n380.mov#t=0.1"></video>
+      <video muted playsinline preload="metadata" src="v09044g40000d0o6kv7og65pehdjgko0.mov#t=0.1"></video>
+      <video muted playsinline preload="metadata" src="v09044g40000d0ol4v7og65iufmvodog.mov#t=0.1"></video>
+      <video muted playsinline preload="metadata" src="v14044g50000d3bdjonog65ti3hsfed0.mov#t=0.1"></video>
       <div class="vtint"></div>
       <span class="spark">✨</span>
       <span class="spark">🧁</span>
       <span class="spark">✨</span>
     </div>
-
-    <script>
-      (function () {
-        var vs = document.querySelectorAll('.vband video');
-        if (!vs.length) return;
-        var timer;
-
-        function play(n) {
-          clearTimeout(timer);
-          vs.forEach(function (v) { v.classList.remove('on'); });
-          var v = vs[n];
-          v.currentTime = 0;
-          v.classList.add('on');
-          var p = v.play();
-          if (p && p.catch) p.catch(function () {});
-          timer = setTimeout(function () {
-            v.pause();
-            play((n + 1) % vs.length);
-          }, 8000);
-        }
-
-        play(0);
-      })();
-    </script>
 
     <div class="slider" id="slider">
 
@@ -439,26 +429,37 @@
         clearTimeout(timer);
         slides[current].classList.remove('active');
         dots[current].classList.remove('active');
-        var old = slides[current].querySelector('video');
-        if (old) old.pause();
-
         current = n % slides.length;
         slides[current].classList.add('active');
         dots[current].classList.add('active');
-
-        var v = slides[current].querySelector('video');
-        if (v) {
-          v.currentTime = 0;
-          var p = v.play();
-          if (p && p.catch) p.catch(function () {});
-          v.onended = function () { show(current + 1); };
-          timer = setTimeout(function () { show(current + 1); }, 12000);
-        } else {
-          timer = setTimeout(function () { show(current + 1); }, 4000);
-        }
+        timer = setTimeout(function () { show(current + 1); }, 4000);
       }
 
       show(0);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var vs = document.querySelectorAll('.vband video');
+      if (!vs.length) return;
+      var timer;
+
+      function play(n) {
+        clearTimeout(timer);
+        vs.forEach(function (v) { v.classList.remove('on'); });
+        var v = vs[n];
+        v.currentTime = 0;
+        v.classList.add('on');
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+        timer = setTimeout(function () {
+          v.pause();
+          play((n + 1) % vs.length);
+        }, 8000);
+      }
+
+      play(0);
     })();
   </script>
     <h2 id="cakes">Our Cakes</h2>
