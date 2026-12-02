@@ -355,6 +355,37 @@
     <div class="showcase">
     <h2>Baked with Love, Made to Wow ✨</h2>
     <p class="showcase-sub">Peek inside our kitchen and see the magic.</p>
+          <div class="vband">
+      <video muted playsinline preload="auto" src="v09044g40000d0no9ovog65obahhjhag.mov#t=0.1"></video>
+      <div class="vtint"></div>
+      <span class="spark">✨</span>
+      <span class="spark">🧁</span>
+      <span class="spark">✨</span>
+    </div>
+
+    <script>
+      (function () {
+        var vs = document.querySelectorAll('.vband video');
+        if (!vs.length) return;
+        var timer;
+
+        function play(n) {
+          clearTimeout(timer);
+          vs.forEach(function (v) { v.classList.remove('on'); });
+          var v = vs[n];
+          v.currentTime = 0;
+          v.classList.add('on');
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+          timer = setTimeout(function () {
+            v.pause();
+            play((n + 1) % vs.length);
+          }, 8000);
+        }
+
+        play(0);
+      })();
+    </script>
 
     <div class="slider" id="slider">
 
