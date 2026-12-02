@@ -346,6 +346,23 @@
       .slide { transition: opacity 0.5s; transform: none; }
       .spark { animation: none; }
     }
+     .vband {
+      -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .vband video {
+      transform: scale(1.06);
+    }
+
+    .vband video.on {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .vtint {
+      background: linear-gradient(160deg, rgba(91, 42, 134, 0.10), rgba(155, 111, 209, 0.06));
+    }
   </style>
 </head>
 <body>
